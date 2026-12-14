@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d12">
+<title>Bengal SMM - Social Media Growth</title>
+<style>
+:root {
+  --bg:#080d12;
+  --panel:#111a21;
+  --text:#f4f7f8;
+  --muted:#9baab3;
+  --accent:#20d6b0;
+  --border:#24343c;
+}
+body.light {
+  --bg:#f4f7fa;
+  --panel:#ffffff;
+  --text:#17232b;
+  --muted:#65747e;
+  --accent:#087f70;
+  --border:#dce5e9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  transition:.25s;
+}
+header {
+  display:flex;justify-content:space-between;
+  align-items:center;padding:18px 6%;
+  border-bottom:1px solid var(--border);
+}
+.logo {font-size:22px;font-weight:800}
+.logo span {color:var(--accent)}
+button {
+  cursor:pointer;border:0;border-radius:9px;
+  padding:11px 16px;font-weight:700;
+}
+.theme {background:var(--panel);color:var(--text);
+border:1px solid var(--border)}
+.hero {
+  text-align:center;padding:75px 20px 55px;
+}
+.tag {
+  display:inline-block;color:var(--accent);
+  border:1px solid var(--accent);padding:8px 15px;
+  border-radius:30px;font-size:12px;
+}
+h1 {font-size:clamp(35px,8vw,58px);margin:22px 0}
+h1 span {color:var(--accent)}
+.hero p {color:var(--muted);line-height:1.8;
+max-width:580px;margin:0 auto 25px}
+.primary {background:var(--accent);color:#071510}
+.secondary {background:var(--panel);color:var(--text);
+border:1px solid var(--border);margin-left:8px}
+.section {padding:35px 6%}
+.section h2 {text-align:center;margin-bottom:25px}
+.cards {
+  display:grid;grid-template-columns:
+  repeat(auto-fit,minmax(145px,1fr));gap:15px;
+}
+.card {
+  background:var(--panel);padding:22px 15px;
+  border:1px solid var(--border);border-radius:14px;
+}
+.card h3 {margin:12px 0}
+.card p {font-size:13px;color:var(--muted);line-height:1.6}
+.icon {font-size:27px}
+.cta {
+  margin:35px 6%;padding:35px 20px;
+  text-align:center;background:var(--panel);
+  border:1px solid var(--border);border-radius:16px;
+}
+.cta p {color:var(--muted);margin:15px}
+footer {
+  padding:25px;text-align:center;
+  color:var(--muted);border-top:1px solid var(--border);
+  font-size:13px;line-height:2;
+}
+a {text-decoration:none}
+@media(max-width:480px) {
+  header {padding:15px 4%}
+  .logo {font-size:19px}
+  .hero {padding-top:55px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">BENGAL <span>SMM</span></div>
+  <button class="theme" onclick="toggleTheme()" id="themeBtn">
+    ☀️ Light
+  </button>
+</header>
+
+<main>
+<section class="hero">
+  <span class="tag">YOUR SOCIAL MEDIA GROWTH PARTNER</span>
+  <h1>Grow Your Social Media<br><span>With Bengal SMM</span></h1>
+  <p>
+    Discover a smarter way to manage your social media
+    growth. Explore our services and grow your online presence.
+  </p>
+  <button class="primary" onclick="alert('Login system coming soon!')">
+    Get Started →
+  </button>
+  <button class="secondary" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
+    Explore Services
+  </button>
+</section>
+
+<section class="section" id="services">
+  <h2>Our Services</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">📸</div>
+      <h3>Instagram</h3>
+      <p>Explore Instagram growth services.</p>
+    </div>
+    <div class="card">
+      <div class="icon">▶️</div>
+      <h3>YouTube</h3>
+      <p>Explore YouTube growth services.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎵</div>
+      <h3>TikTok</h3>
+      <p>Explore TikTok growth services.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📘</div>
+      <h3>Facebook</h3>
+      <p>Explore Facebook growth services.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Ready to Get Started?</h2>
+  <p>Create your account and explore Bengal SMM.</p>
+  <button class="primary" onclick="alert('Registration coming soon!')">
+    Create Account
+  </button>
+</section>
+</main>
+
+<footer>
+  <strong>BENGAL SMM</strong><br>
+  Your Social Media Growth Partner<br>
+  © 2026 Bengal SMM. All rights reserved.
+</footer>
+
+<script>
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  const light = document.body.classList.contains('light');
+  document.getElementById('themeBtn').textContent =
+    light ? '🌙 Dark' : '☀️ Light';
+  localStorage.setItem('bengal-theme',light?'light':'dark');
+}
+if(localStorage.getItem('bengal-theme')==='light'){
+  document.body.classList.add('light');
+  document.getElementById('themeBtn').textContent='🌙 Dark';
+}
+</script>
+</body>
+</html>
